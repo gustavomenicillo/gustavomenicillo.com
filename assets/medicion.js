@@ -3,7 +3,7 @@
    El visitante puede aceptar o rechazar en el aviso y cambiar su decisión con el enlace «Cookies» del pie. */
 (function () {
   var GA_ID = "G-6DFKN7PKT8";
-  var CLARITY_ID = ""; // se completa al crear el proyecto de Clarity
+  var CLARITY_ID = "zv2qkbxf0l"; // se completa al crear el proyecto de Clarity
   var KEY = "gm-consent"; // "si" | "no"
   var host = location.hostname;
   if (host !== "gustavomenicillo.com" && host !== "www.gustavomenicillo.com") return; // solo producción
