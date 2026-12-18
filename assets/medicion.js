@@ -26,28 +26,30 @@
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   window.gtag = gtag;
-  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted", wait_for_update: 500 });
+  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", wait_for_update: 500 });
   gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", region: EEA });
   if (saved) gtag("consent", "update", { analytics_storage: saved === "si" ? "granted" : "denied" });
   gtag("js", new Date());
   gtag("config", GA_ID, { anonymize_ip: true });
   var g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID; document.head.appendChild(g);
 
-  // Microsoft Clarity (mapas de calor y grabaciones), solo si hay proyecto y no fue rechazado
+  // Microsoft Clarity (mapas de calor y grabaciones): solo se carga después de «Aceptar»
   function clarityConsent(ok) { if (window.clarity) window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: ok ? "granted" : "denied" }); }
-  if (CLARITY_ID && saved !== "no") {
+  function loadClarity() {
+    if (!CLARITY_ID || window.clarity) return;
     (function (c, l, a, r, i, y, s) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       y = l.createElement(r); y.async = 1; y.src = "https://www.clarity.ms/tag/" + i;
       s = l.getElementsByTagName(r)[0]; s.parentNode.insertBefore(y, s);
     })(window, document, "clarity", "script", CLARITY_ID);
-    if (saved) clarityConsent(saved === "si");
+    clarityConsent(true);
   }
+  if (saved === "si") loadClarity();
 
   function decide(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
     gtag("consent", "update", { analytics_storage: v === "si" ? "granted" : "denied" });
-    clarityConsent(v === "si");
+    if (v === "si") loadClarity(); else clarityConsent(false);
     var b = document.getElementById("gm-cookies"); if (b) b.remove();
   }
   function banner() {
