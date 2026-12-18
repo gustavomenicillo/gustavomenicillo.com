@@ -71,3 +71,14 @@ Artículos propios ordenados por fecha, sin secciones. Cada uno cierra con su fi
 - Mail: contacto@gustavomenicillo.com
 - LinkedIn: https://www.linkedin.com/in/gustavomenicillo
 - Instagram: https://www.instagram.com/gustavomenicillo/
+
+## Idiomas / Languages
+
+El sitio está escrito en español (original) y traducido a otros idiomas. The site is written in Spanish (original) and translated into other languages:
+
+- Español (original): https://gustavomenicillo.com/
+- English: https://gustavomenicillo.com/en/
+- Italiano: https://gustavomenicillo.com/it/
+- Français: https://gustavomenicillo.com/fr/
+- Português: https://gustavomenicillo.com/pt/
+- Deutsch: https://gustavomenicillo.com/de/
