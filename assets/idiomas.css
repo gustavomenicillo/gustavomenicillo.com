@@ -1,0 +1,18 @@
+/* Selector de idioma (gustavomenicillo.com) */
+.nav li.lang { position: relative; }
+.nav li.lang details { position: relative; }
+.nav li.lang summary { list-style: none; cursor: pointer; opacity: .82; display: inline-flex; align-items: center; gap: 4px; letter-spacing: .04em; }
+.nav li.lang summary::-webkit-details-marker { display: none; }
+.nav li.lang summary::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); margin-left: 4px; }
+.nav li.lang summary:hover, .nav li.lang details[open] summary { opacity: 1; }
+.nav li.lang summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+.nav li.lang ul { list-style: none; margin: 0; padding: 8px 0; position: absolute; right: 0; top: calc(100% + 10px); min-width: 150px; background: var(--paper, #fff); color: var(--ink, #07142a); border: 1px solid var(--line, rgba(7,20,42,.12)); border-radius: 10px; box-shadow: 0 10px 30px rgba(7,20,42,.14); z-index: 60; }
+.nav li.lang ul a { display: block; padding: 8px 16px; opacity: .85; text-decoration: none; white-space: nowrap; }
+.nav li.lang ul a:hover { opacity: 1; background: rgba(7,20,42,.05); }
+.nav li.lang ul a[aria-current="true"] { opacity: 1; font-weight: 600; }
+@media (max-width: 860px) {
+  .nav li.lang summary { padding: 14px 0; width: 100%; border-bottom: 1px solid var(--line, rgba(7,20,42,.12)); font-size: 17px; opacity: 1; }
+  .nav li.lang ul { position: static; box-shadow: none; border: 0; border-radius: 0; padding: 4px 0 8px; min-width: 0; background: transparent; color: inherit; display: flex; flex-wrap: wrap; gap: 4px 0; }
+  .nav li.lang ul li { width: 50%; }
+  .nav li.lang ul a { padding: 10px 0; border-bottom: 0 !important; font-size: 16px; }
+}
